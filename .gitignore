@@ -1,0 +1,58 @@
+# Python bytecode, caches and build artifacts
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+.coverage.*
+htmlcov/
+*.egg-info/
+/build/
+/dist/
+.ipynb_checkpoints/
+
+# Local environments
+.venv/
+venv/
+
+# Secrets and local configuration; track sanitized templates instead
+.env
+.env.*
+!.env.example
+!.env.*.example
+*.pem
+*.key
+*.local.yaml
+*.local.yml
+*.local.json
+
+# Data and runtime artifacts
+/data/
+/outputs/
+/work/
+/trash/
+/logs/
+*.log
+*.sqlite
+*.sqlite3
+*.sqlite-journal
+*.sqlite3-journal
+
+# Operating system files
+.DS_Store
+Thumbs.db
+
+# Imported Windows distribution: retain the original archive locally
+/metabolic-agent-win64.zip
+/metabolic-agent/runtime/python/
+/metabolic-agent/data/
+/metabolic-agent/logs/
+config.env
+seed_users.json
+*.db
+/configs/server.env
+
+/configs/knowledge.env
+/configs/knowledge-client.env
+/configs/deployment.env
