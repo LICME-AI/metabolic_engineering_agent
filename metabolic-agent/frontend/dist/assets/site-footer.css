@@ -1,0 +1,41 @@
+/* Keep the footer in its own row so the chat composer and mobile nav stay usable. */
+body {
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto;
+  grid-template-columns: minmax(0, 1fr);
+  height: 100vh;
+  height: 100dvh;
+}
+#root { min-height: 0; overflow: hidden; }
+#root > .app, #root > .lg, .main .chat { height: 100%; }
+#root > .lg, .lg .lg-side { min-height: 0; }
+.site-footer {
+  text-align: center;
+  background: var(--bg);
+  color: var(--sub);
+  font-size: 12px;
+  line-height: 20px;
+  padding: 0 8px calc(4px + env(safe-area-inset-bottom, 0px));
+}
+.site-footer a {
+  display: inline-block;
+  padding: 3px 8px;
+  color: inherit;
+  text-decoration: none;
+  text-underline-offset: 3px;
+}
+.site-footer a:hover, .site-footer a:focus-visible {
+  color: var(--text);
+  text-decoration: underline;
+}
+.site-footer a:focus-visible { outline: 2px solid var(--amber-ink); border-radius: 4px; }
+@media (max-width: 760px) {
+  #root .sb { padding-bottom: 5px; }
+  #root:has(> .app) + .site-footer { background: var(--card); }
+}
+@media (max-width: 420px) {
+  .lg-form-wrap { grid-template-columns: minmax(0, 1fr); }
+  .lg-form { grid-template-columns: minmax(0, 1fr); width: calc(100% - 36px); }
+  .lg-form > *, .lg-form .lg-box { min-width: 0; }
+  .lg-form .lg-box input { width: 0; }
+}
