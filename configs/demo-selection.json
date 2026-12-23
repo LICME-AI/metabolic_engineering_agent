@@ -1,0 +1,92 @@
+{
+  "schema": "curated_demo_selection_v1",
+  "label": "Neo4j 精选样例库",
+  "max_records_per_paper": 8,
+  "selection_scope": "source-bound production measurements, display completeness and common industrial-host coverage; not a representative benchmark",
+  "papers": [
+    "DOI:10.1016/j.gce.2022.04.001",
+    "DOI:10.1016/j.ymben.2018.10.003",
+    "DOI:10.1186/s13068-016-0467-4",
+    "DOI:10.1021/acssynbio.0c00185",
+    "DOI:10.3389/fbioe.2025.1616558",
+    "DOI:10.1016/j.ymben.2022.11.002",
+    "DOI:10.1016/j.synbio.2024.06.003",
+    "DOI:10.1186/s13068-022-02201-2",
+    "DOI:10.1002/fbe2.12108",
+    "DOI:10.1016/j.synbio.2025.02.014",
+    "DOI:10.3389/fbioe.2024.1392556",
+    "DOI:10.1186/s13068-018-1319-1",
+    "DOI:10.1016/j.synbio.2025.08.009",
+    "DOI:10.1016/j.biortech.2022.127111",
+    "DOI:10.3390/microorganisms11061583",
+    "DOI:10.3390/catal10020203",
+    "DOI:10.3389/fbioe.2020.517336",
+    "DOI:10.1186/s12934-020-01310-7",
+    "DOI:10.1007/s10295-018-2037-1",
+    "DOI:10.1186/s13068-020-01685-0",
+    "DOI:10.1186/s12934-020-01422-0",
+    "DOI:10.1016/j.synbio.2025.10.002",
+    "DOI:10.1186/s12934-023-02137-8",
+    "DOI:10.1016/j.synbio.2024.12.001"
+  ],
+  "record_ids_by_paper": {
+    "DOI:10.1016/j.synbio.2025.08.009": [
+      "extraction-64b8ce838c99d90fa5995d81",
+      "extraction-e15265bf10dfc23179e5b3ff",
+      "extraction-b7d48e5f2211c4664bcb7954"
+    ],
+    "DOI:10.1016/j.biortech.2022.127111": [
+      "extraction-87d58eb1c414c17f63090939"
+    ],
+    "DOI:10.3390/microorganisms11061583": [
+      "extraction-1516796f9e9a270ec894f65f"
+    ],
+    "DOI:10.3390/catal10020203": [
+      "extraction-9b08638e3f1cb23eac66fb6e",
+      "extraction-72396362784185c09727064f"
+    ],
+    "DOI:10.3389/fbioe.2020.517336": [
+      "extraction-b532ce700babc007c9e646ac"
+    ],
+    "DOI:10.1186/s12934-020-01310-7": [
+      "extraction-5d39008294b9f51ecc19b2dc"
+    ],
+    "DOI:10.1007/s10295-018-2037-1": [
+      "recovered-1860be06fd011fe2341f77a3"
+    ],
+    "DOI:10.1186/s13068-020-01685-0": [
+      "extraction-9b6f90b410d8df2178012214"
+    ],
+    "DOI:10.1186/s12934-020-01422-0": [
+      "extraction-4a231fdb654a7f86986534c4"
+    ],
+    "DOI:10.1016/j.synbio.2025.10.002": [
+      "extraction-1ed4991c07314aefe40129f1"
+    ],
+    "DOI:10.1186/s12934-023-02137-8": [
+      "extraction-7e972b00b3dc1b516f2f4c70"
+    ],
+    "DOI:10.1016/j.synbio.2024.12.001": [
+      "extraction-79c0052d8522e50a3e4d8ff0"
+    ]
+  },
+  "record_screening": {
+    "min_coverage_groups": 9,
+    "min_condition_groups": 5,
+    "min_known_fraction": 0.55,
+    "papers": [
+      "DOI:10.1016/j.synbio.2025.08.009",
+      "DOI:10.1016/j.biortech.2022.127111",
+      "DOI:10.3390/microorganisms11061583",
+      "DOI:10.3390/catal10020203",
+      "DOI:10.3389/fbioe.2020.517336",
+      "DOI:10.1186/s12934-020-01310-7",
+      "DOI:10.1007/s10295-018-2037-1",
+      "DOI:10.1186/s13068-020-01685-0",
+      "DOI:10.1186/s12934-020-01422-0",
+      "DOI:10.1016/j.synbio.2025.10.002",
+      "DOI:10.1186/s12934-023-02137-8",
+      "DOI:10.1016/j.synbio.2024.12.001"
+    ]
+  }
+}
