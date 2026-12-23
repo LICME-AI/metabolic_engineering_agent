@@ -1,0 +1,8 @@
+* text=auto eol=lf
+*.bat text eol=crlf
+
+# Preserve existing Python line endings while checking actual whitespace errors.
+*.py whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+
+# Preserve generated vendor bundle bytes, including embedded CSS whitespace.
+metabolic-agent/frontend/dist/assets/docx-preview-*.js -whitespace
