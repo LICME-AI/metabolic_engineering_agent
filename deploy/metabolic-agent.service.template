@@ -1,0 +1,20 @@
+[Unit]
+Description=Metabolic Agent
+After=network.target
+
+[Service]
+Type=simple
+WorkingDirectory={{APP_ROOT}}
+ExecStart={{PYTHON_BIN}} -B {{APP_ROOT}}/scripts/serve.py --config {{APP_CONFIG}}
+Environment="PATH={{PYTHON_BIN_DIR}}:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin"
+Environment=PYTHONDONTWRITEBYTECODE=1
+UMask=0077
+NoNewPrivileges=true
+KillMode=control-group
+Restart=on-failure
+RestartSec=10
+TimeoutStopSec=30
+{{RESOURCE_DIRECTIVES}}
+
+[Install]
+WantedBy=default.target
