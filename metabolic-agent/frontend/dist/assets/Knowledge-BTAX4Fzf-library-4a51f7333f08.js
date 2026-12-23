@@ -1,0 +1,147 @@
+import {r as React,h as useNavigate,u as useSearchParams} from './index-DgdNZl5o-library-4a51f7333f08.js';
+import OriginalKnowledge from './Knowledge-legacy-library-4a51f7333f08.js';
+
+const h=React.createElement;
+const count=value=>value==null?'未单列':Number(value).toLocaleString('zh-CN');
+const text=value=>value==null||value===''?'未提取':String(value);
+const ids=['/api/kb','/api/corpus','/api/neo4j'];
+if(!window.__libraryFetchInstalled){
+  const nativeFetch=window.fetch.bind(window);
+  window.fetch=async(input,options={})=>{
+    const url=new URL(typeof input==='string'?input:input.url,location.origin);
+    const headers=new Headers(options.headers||(input instanceof Request?input.headers:undefined));
+    if(url.origin===location.origin&&ids.some(prefix=>url.pathname.startsWith(prefix))&&window.__libraryRelease&&!headers.has('X-Knowledge-Release'))headers.set('X-Knowledge-Release',window.__libraryRelease);
+    const result=await nativeFetch(input,{...options,headers});
+    return result;
+  };
+  window.__libraryFetchInstalled=true;
+}
+if(!document.querySelector('link[data-full-library]')){
+  const link=document.createElement('link');link.rel='stylesheet';link.href='/assets/library-4a51f7333f08.css';link.dataset.fullLibrary='true';document.head.appendChild(link);
+}
+
+function Pager({offset,size,total,onChange,label}){
+  return h('nav',{className:'fl-pager','aria-label':label},
+    h('button',{className:'btn sm',disabled:offset===0,onClick:()=>onChange(Math.max(0,offset-size))},'上一页'),
+    h('span',null,total?`${count(offset+1)}–${count(Math.min(offset+size,total))} / ${count(total)}`:'0 条'),
+    h('button',{className:'btn sm',disabled:offset+size>=total,onClick:()=>onChange(offset+size)},'下一页'));
+}
+
+function Value({label,value}){return h('div',{className:'fl-value'},h('span',null,label),h('strong',{title:text(value)},text(value)));}
+
+function Card({record,onOpen,onSave}){
+  const measurement=record.measurements?.[0];
+  return h('article',{className:'fl-card'},
+    h('div',{className:'fl-card-head'},h('span',{className:'tag dark'},record.case_id||'记录'),h('button',{className:'fl-title',onClick:()=>onOpen(record.record_id)},record.paper_title)),
+    h('div',{className:'fl-values'},h(Value,{label:'宿主',value:record.host}),h(Value,{label:'菌株',value:record.strain}),h(Value,{label:'目标产物',value:record.product}),
+      h(Value,{label:'基因改造',value:record.modifications?.map(m=>m.gene||m.operation).filter(Boolean).join(' · ')}),
+      h(Value,{label:'测量指标',value:measurement?.parameter}),h(Value,{label:'原始报告值',value:measurement?.value==null?null:`${text(measurement.value)} ${measurement.unit||''}`})),
+    h('div',{className:'fl-card-foot'},h('span',{className:'tag warn'},'自动提取 · 未独立科学验收'),
+      h('button',{className:'btn sm',onClick:()=>onOpen(record.record_id)},'查看完整记录'),h('button',{className:'btn sm',onClick:()=>onSave('record',record.record_id)},'加入证据夹')));
+}
+
+export default function KnowledgeFull(){
+  const navigate=useNavigate();const [params,setParams]=useSearchParams();const tab=params.get('tab')||'browse';
+  const [bundle,setBundle]=React.useState(null),[legacy,setLegacy]=React.useState(false),[versionError,setVersionError]=React.useState('');
+  const [draft,setDraft]=React.useState(params.get('q')||''),[query,setQuery]=React.useState(params.get('q')||''),[searchType,setSearchType]=React.useState('all'),[host,setHost]=React.useState(params.get('host')||''),[product,setProduct]=React.useState(params.get('product')||''),[retry,setRetry]=React.useState(0),[featured,setFeatured]=React.useState(false);
+  const [paper,setPaper]=React.useState(null),[paperOffset,setPaperOffset]=React.useState(0),[recordOffset,setRecordOffset]=React.useState(0);
+  const [data,setData]=React.useState(null),[busy,setBusy]=React.useState(false),[error,setError]=React.useState(''),[notice,setNotice]=React.useState('');
+  const [detail,setDetail]=React.useState(null),[detailBusy,setDetailBusy]=React.useState(false),[source,setSource]=React.useState(null),[sourceBusy,setSourceBusy]=React.useState(false);
+  const detailRef=React.useRef(null),requestVersion=React.useRef(0);
+  const pin=bundle?.release_id;
+  async function refresh(){
+    setVersionError('');setData(null);setDetail(null);setSource(null);requestVersion.current++;
+    try{const response=await fetch('/api/knowledge/release',{cache:'no-store',credentials:'include'});if(!response.ok)throw Error('数据版本暂时不可用，请重试。');const value=await response.json();
+      if(!value.release_id){setLegacy(true);return;}
+      const check=await fetch('/api/kb/overview',{cache:'no-store',credentials:'include',headers:{'X-Knowledge-Release':value.release_id}});
+      if(!check.ok)throw Error('知识库当前不可读，请稍后重试。');
+      const overview=await check.json();window.__libraryRelease=value.release_id;
+      if(!overview.dataset?.full_library){setLegacy(true);return;}
+      requestVersion.current++;setLegacy(false);setBundle(value);setRetry(current=>current+1);setPaper(null);setPaperOffset(0);setRecordOffset(0);setDetail(null);setSource(null);
+    }catch(failure){setVersionError(failure.message);}
+  }
+  React.useEffect(()=>{refresh();},[]);
+  const api=React.useCallback(async(path,options={})=>{
+    const response=await fetch(path,{credentials:'include',cache:'no-store',...options,headers:{'X-Knowledge-Release':pin,...options.headers}});
+    if(!response.ok){let message='读取失败，请稍后重试。';try{message=(await response.json()).detail||message;}catch(failure){if(!(failure instanceof SyntaxError))throw failure;}
+      throw Error(typeof message==='string'?message:'查询参数不符合要求，请调整后重试。');}
+    const value=await response.json();if(path.startsWith('/api/library')&&window.__libraryRelease!==pin)throw new DOMException('浏览版本已更新','AbortError');return value;
+  },[pin]);
+  const deepKey=JSON.stringify([params.get('q'),params.get('host'),params.get('product'),params.get('paper')]);
+  React.useEffect(()=>{setDraft(params.get('q')||'');setQuery(params.get('q')||'');setHost(params.get('host')||'');setProduct(params.get('product')||'');setPaper(null);setPaperOffset(0);setRecordOffset(0);},[deepKey]);
+  React.useEffect(()=>{const key=params.get('paper');if(!pin||!key)return;let live=true;api('/api/kb/papers/'+encodeURIComponent(key)).then(value=>{if(live&&value)setPaper(value);}).catch(failure=>{if(live)setError(failure.message);});return()=>{live=false;};},[pin,params.get('paper'),api]);
+  React.useEffect(()=>{
+    if(!pin||['entities','heat','stats'].includes(tab))return;
+    const controller=new AbortController();let live=true;setData(null);setBusy(true);setError('');
+    const search=new URLSearchParams({search_type:searchType,paper_offset:String(paperOffset),record_offset:String(recordOffset),limit:'20'});
+    if(query)search.set('q',query);if(host)search.set('host',host);if(product)search.set('product',product);if(featured)search.set('featured','true');if(paper)search.set('paper',paper.paper_id);
+    api('/api/library/browse?'+search,{signal:controller.signal}).then(value=>{if(live)setData(value);}).catch(failure=>{if(live&&failure.name!=='AbortError')setError(failure.message);}).finally(()=>{if(live)setBusy(false);});
+    return()=>{live=false;controller.abort();};
+  },[pin,query,searchType,host,product,featured,paper?.paper_id,paperOffset,recordOffset,tab,api,retry]);
+  React.useEffect(()=>{if(detail&&detailRef.current)detailRef.current.focus();},[detail]);
+  async function openRecord(identity){
+    const token=++requestVersion.current;setDetailBusy(true);setSource(null);setNotice('');
+    try{const value=await api('/api/library/record/'+encodeURIComponent(identity));if(token===requestVersion.current)setDetail(value);}
+    catch(failure){setNotice(failure.message);}finally{if(token===requestVersion.current)setDetailBusy(false);}
+  }
+  async function readSource(paperId,start){
+    setSourceBusy(true);setNotice('');const selected=pin;
+    try{const search=new URLSearchParams({paper_id:paperId});if(start!=null)search.set('start',String(start));const value=await api('/api/library/source?'+search);
+      if(window.__libraryRelease===selected)setSource(value);
+    }catch(failure){setNotice(failure.message);}finally{setSourceBusy(false);}
+  }
+  async function save(kind,identity){
+    try{await api('/api/evidence',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({kind,ref_id:identity})});setNotice('已加入证据夹。');}
+    catch(failure){setNotice(failure.message);}
+  }
+  function ask(){if(!paper)return;navigate('/chat',{state:{draft:`请阅读论文 ${paper.case_id||paper.paper_id}，回答：`,knowledge_release_id:pin}});}
+  function reset(){setDraft('');setQuery('');setSearchType('all');setHost('');setProduct('');setFeatured(false);setPaper(null);setPaperOffset(0);setRecordOffset(0);setDetail(null);setSource(null);}
+  if(legacy)return h(OriginalKnowledge);
+  if(versionError)return h('section',{className:'page'},h('h1',null,'知识库'),h('p',{role:'alert'},versionError),h('button',{className:'btn',onClick:refresh},'重试'));
+  if(!pin)return h('section',{className:'page','aria-busy':true},h('h1',null,'知识库'),h('p',null,'正在读取数据版本…'));
+  if(['entities','heat','stats'].includes(tab))return h('div',null,h('div',{className:'fl-version-note'},'本次浏览已固定数据版本。产物、改造及字段覆盖率尚未汇总，不表示为零。',h('button',{className:'btn sm',onClick:()=>setParams({})},'返回全量浏览')),h(OriginalKnowledge));
+  const overview=data?.overview,counts=overview?.counts||{},papers=data?.papers,records=data?.records;
+  return h('section',{className:'page fl-page'},
+    h('header',{className:'fl-header'},h('div',null,h('h1',null,'全量知识库'),h('p',null,`${count(bundle.papers)} 篇文献 · ${count(bundle.records)} 条抽取记录`,counts.source_papers!=null?` · 原文覆盖 ${count(counts.source_papers)} 篇`:'')),
+      h('button',{className:'btn sm',onClick:refresh,title:'当前页面保持同一数据版本；点击读取最新已发布版本'},'刷新版本')),
+    h('nav',{className:'fl-tabs','aria-label':'知识库视图'},...[["browse","浏览与检索"],["records","实验记录"],["entities","实体"],["heat","完整度"],["stats","统计"]].map(([id,label])=>h('button',{key:id,className:tab===id?'active':'',onClick:()=>setParams(id==='browse'?{}:{tab:id})},label))),
+    h('div',{className:'fl-hosts'},h('button',{className:!host?'selected':'',onClick:()=>{setHost('');setPaper(null);setRecordOffset(0);setPaperOffset(0);}},h('strong',null,'全部宿主'),h('span',null,`${count(counts.records??bundle.records)} 条记录`)),
+      ...(overview?.hosts||[]).slice(0,7).map(item=>h('button',{key:item.id,className:host===item.id?'selected':'','aria-pressed':host===item.id,onClick:()=>{setHost(item.id);setPaper(null);setRecordOffset(0);setPaperOffset(0);}},h('strong',{title:item.label},item.label),h('span',null,`${count(item.records)} 条`)))),
+    h('form',{className:'fl-search',onSubmit:event=>{event.preventDefault();setQuery(draft);setPaper(null);setPaperOffset(0);setRecordOffset(0);}},
+      h('label',{className:'fl-search-label'},h('span',{className:'sr-only'},'检索提取字段与摘要'),h('input',{value:draft,onChange:event=>setDraft(event.target.value),maxLength:200,placeholder:'搜索提取字段、记录摘要、基因名或文献编号'})),
+      h('select',{'aria-label':'检索范围',value:searchType,onChange:event=>setSearchType(event.target.value),className:'fl-search-type'},h('option',{value:'all'},'全部类型'),h('option',{value:'records'},'提取记录'),h('option',{value:'source'},'原文片段')),
+      h('label',{className:'fl-featured'},h('input',{type:'checkbox',checked:featured,onChange:event=>{setFeatured(event.target.checked);setPaper(null);setPaperOffset(0);setRecordOffset(0);}}),'仅看24篇精选记录'),
+      h('button',{className:'btn primary',type:'submit'},'检索'),h('button',{className:'btn',type:'button',onClick:reset},'清空')),
+    h('p',{className:'fl-caveat'},'记录来自自动提取，未逐条独立科学验收；身份归一化不等于科学正确。空字段表示未提取，零值会保留。原文片段是有限候选，需核对正文角色，不能用参考文献条目证明被引实验。'),
+    error&&h('div',{className:'fl-error',role:'alert'},error,h('button',{className:'btn sm',onClick:()=>setRetry(value=>value+1)},'重试')),
+    notice&&h('div',{className:'fl-notice',role:'status'},notice),
+    h('div',{className:'fl-layout','aria-busy':busy},
+      tab!=='records'&&searchType!=='source'&&h('aside',{className:'fl-papers'},h('div',{className:'fl-section-head'},h('h2',null,'文献'),h('span',null,`${count(papers?.total)} 篇`)),
+        paper&&h('button',{className:'btn sm',onClick:()=>{setPaper(null);setRecordOffset(0);}},'查看全部匹配记录'),
+        h('div',{className:'fl-paper-list'},...(papers?.items||[]).map(item=>h('button',{key:item.paper_id,className:paper?.paper_id===item.paper_id?'selected':'',onClick:()=>{requestVersion.current++;setPaper(item);setRecordOffset(0);setDetail(null);setSource(null);}},
+          h('span',{className:'tag dark'},item.case_id||'文献'),h('strong',null,item.title),h('span',{className:'fl-muted'},`${count(item.records)} 条提取记录`)))),
+        papers&&h(Pager,{offset:paperOffset,size:20,total:papers.total,onChange:setPaperOffset,label:'文献分页'})),
+      h('div',{className:'fl-main'},paper&&h('section',{className:'fl-paper-info'},
+        h('div',{className:'fl-paper-actions'},h('span',{className:'tag dark'},paper.case_id||'文献'),h('span',{className:'fl-id'},paper.paper_id),
+          h('button',{className:'btn sm',onClick:()=>save('paper',paper.paper_id)},'收藏'),h('button',{className:'btn sm',onClick:ask},'就这篇提问'),
+          h('button',{className:'btn sm primary',disabled:!paper.source_available||sourceBusy,onClick:()=>readSource(paper.paper_id,0)},sourceBusy?'读取中…':'阅读原文')),
+        h('h2',null,paper.title),!paper.source_available&&h('p',{className:'fl-muted'},'本论文暂未纳入当前正式原文覆盖，仍可查看抽取记录。')),
+        !!data?.source_hits?.length&&h('section',{className:'fl-source-results'},h('h2',null,`原文片段候选 · 本次返回${data.source_hits.length}条`),...data.source_hits.map(hit=>h('article',{key:hit.chunk_id},h('button',{className:'fl-title',onClick:()=>readSource(hit.paper_id,hit.start)},`${hit.case_id||'文献'} · ${hit.paper_title}`),h('p',null,hit.text),h('small',null,hit.evidence_role==='reference_section'?'参考文献段落：仅用于寻找原论文':'原文片段：需核对宿主、培养条件与实验上下文'),h('button',{className:'btn sm',onClick:()=>readSource(hit.paper_id,hit.start)},'阅读该处原文')))),
+        h('div',{className:'fl-section-head'},h('h2',null,searchType==='source'?'可继续选择论文阅读完整原文':paper?'这篇文献的抽取记录':'抽取记录'),h('span',null,searchType==='source'?'有限检索候选':`${count(records?.total)} 条`),busy&&h('span',{role:'status'},'读取中…')),
+        !busy&&records?.total===0&&!data?.source_hits?.length&&h('div',{className:'fl-empty'},'当前条件没有命中。可以减少关键词、清空宿主或精选筛选；无命中不代表没有相关研究。'),
+        !busy&&records?.total===0&&!!data?.source_hits?.length&&searchType!=='source'&&h('p',{className:'fl-muted'},'没有匹配的提取记录，上方原文候选仍可阅读。'),
+        busy&&!data&&h('div',{className:'fl-skeleton'},'正在读取这一页…'),
+        h('div',{className:'fl-records'},...(records?.items||[]).map(record=>h(Card,{key:record.record_id,record,onOpen:openRecord,onSave:save}))),
+        records&&h(Pager,{offset:recordOffset,size:20,total:records.total,onChange:setRecordOffset,label:'抽取记录分页'}))),
+    detailBusy&&h('p',{role:'status'},'正在校验并读取完整记录…'),
+    detail&&h('section',{className:'fl-details',tabIndex:-1,ref:detailRef},h('div',{className:'fl-section-head'},h('h2',null,'完整提取记录'),h('button',{className:'btn sm',onClick:()=>{requestVersion.current++;setDetail(null);}},'关闭记录')),
+      h('p',{className:'fl-id'},detail.record_id),h('p',null,detail.caveat),
+      h('div',{className:'fl-table-wrap'},h('table',null,h('thead',null,h('tr',null,h('th',null,'原始字段'),h('th',null,'提取值'))),h('tbody',null,...(detail.rows||[]).map(row=>h('tr',{key:row.path},h('th',null,row.path),h('td',null,text(row.value))))))),
+      h('h3',null,'当前版本的身份映射'),h('ul',{className:'fl-identities'},...(detail.normalization||[]).map(item=>h('li',{key:item.mention_id},h('strong',null,text(item.raw_name)),h('span',null,' → '+text(item.canonical_name)),h('small',null,` ${item.status} · ${item.reference_id||'无规范身份'}`)))),
+      h('h3',null,'提取的证据线索'),h('p',{className:'fl-muted'},'以下是提取物中的引文，需核对原文；字符串匹配不等于科学结论验收。'),
+      ...(detail.reported_evidence||[]).map(item=>h('blockquote',{key:item.evidence_id},item.quote,h('button',{className:'btn sm',onClick:async()=>{try{const value=await api('/api/library/evidence/'+encodeURIComponent(item.evidence_id));if(value.source)setSource({state:'found',passage:value.source});else setNotice('当前原文中未匹配到完整引文，保留为未验证线索。');}catch(failure){setNotice(failure.message);}}},'核对原文')))),
+    source?.state==='found'&&h('section',{className:'fl-source'},h('div',{className:'fl-section-head'},h('h2',null,'已校验来源文件的原文'),h('button',{className:'btn sm',onClick:()=>setSource(null)},'关闭原文')),
+      h('p',null,`${source.passage.title} · 第${source.passage.line_start}–${source.passage.line_end}行`),h('pre',null,source.passage.text),
+      source.next_start!=null&&h('button',{className:'btn sm',disabled:sourceBusy,onClick:()=>readSource(source.passage.paper_id,source.next_start)},'继续阅读下一段')),
+    h('footer',{className:'fl-version'},'本次浏览固定数据版本 ',h('code',null,pin.slice(0,16)),'；更新版本前不会混入其他发布的数据。'));
+}

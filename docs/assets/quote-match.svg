@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="208" viewBox="0 0 880 208" fill="none" role="img" aria-labelledby="title desc">
+  <title id="title">从回答中的引用找到原文引句</title>
+  <desc id="desc">示例中，点击乳酸浓度 6.2 ± 0.23 mM 后的引用 E1，可以核对引句里的数值和单位。</desc>
+  <defs>
+    <pattern id="dots" width="16" height="16" patternUnits="userSpaceOnUse">
+      <circle cx="8" cy="8" r="1" fill="#88897C" opacity=".25"/>
+    </pattern>
+    <clipPath id="frame"><rect x=".5" y=".5" width="879" height="207" rx="19"/></clipPath>
+  </defs>
+  <g clip-path="url(#frame)">
+    <rect width="880" height="208" fill="#F6F6F2"/>
+    <rect width="880" height="208" fill="url(#dots)"/>
+    <path d="M457 37h381v184H457z" fill="#26251A" opacity=".07" transform="rotate(2 647 129)"/>
+    <path d="M449 27h339l42 42v157H449z" fill="#FFF" stroke="#D5D5CC" stroke-width="1.4" stroke-linejoin="round"/>
+    <path d="M788 27v32q0 10 10 10h32" fill="#ECEDE8" stroke="#D5D5CC" stroke-width="1.4" stroke-linejoin="round"/>
+    <path d="M480 59h115m12 0h61m12 0h67M480 172h170m12 0h65m12 0h56m-315 20h91m12 0h146" stroke="#E1E2DB" stroke-linecap="round" stroke-width="6"/>
+    <rect x="474" y="112" width="166" height="31" rx="4" fill="#FFE187"/>
+    <g fill="#24261F" font-family="Georgia, 'DejaVu Serif', serif" font-size="20">
+      <text x="480" y="101">The lactate concentration was</text>
+      <text x="480" y="134">6.2 ± 0.23 mM.</text>
+    </g>
+    <rect x="43" y="38" width="318" height="132" rx="16" fill="#191A1B"/>
+    <g font-family="Arial, 'Liberation Sans', sans-serif">
+      <text x="333" y="80" text-anchor="end" fill="#C3C4BE" font-size="12" font-weight="bold" letter-spacing="1.8">EXAMPLE</text>
+      <text x="70" y="81" fill="#D6D7D1" font-size="18" font-weight="500">Lactate</text>
+      <text x="69" y="131" fill="#FFF" font-size="32" font-weight="bold" letter-spacing="-.8">6.2 ± 0.23 mM</text>
+      <rect x="285" y="101" width="49" height="35" rx="7" fill="#FFC940"/>
+      <text x="309.5" y="125" text-anchor="middle" fill="#171819" font-weight="bold" font-size="19">E1</text>
+    </g>
+    <path d="M334 118.5H362" stroke="#FFC940" stroke-width="2.5"/>
+    <path d="M362 118.5h23c20 0 16 9 36 9h39" stroke="#A27400" stroke-width="2.5" stroke-dasharray="5 5"/>
+    <path d="m454 121 7 6.5-7 6.5" stroke="#A27400" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <rect x=".5" y=".5" width="879" height="207" rx="19" stroke="#87877C" stroke-opacity=".3"/>
+</svg>
