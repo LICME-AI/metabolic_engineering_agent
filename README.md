@@ -1,86 +1,104 @@
 <p align="center">
-  <img src="docs/assets/metabolic-agent.svg" width="96" height="96" alt="Metabolic Agent">
+  <a href="https://www.metabolicagent.com.cn/">
+    <img src="docs/assets/metabolic-agent.svg" width="68" height="68" alt="Metabolic Agent">
+  </a>
 </p>
 
 <h1 align="center">Metabolic Agent</h1>
 
 <p align="center">
-  <strong>代谢工程文献研究助手</strong><br>
-  从回答中的实验数值，追溯到论文原句。
+  <strong>知识图谱引导的代谢工程科研智能体</strong><br>
+  <sub>Knowledge Graph-Guided AI Agent for Metabolic Engineering</sub>
 </p>
 
 <p align="center">
-  <a href="#使用示例">使用示例</a> ·
-  <a href="#离线试用">离线试用</a> ·
-  <a href="#部署与开发">部署与开发</a> ·
-  <a href="ARCHITECTURE.md">系统架构</a>
+  <strong><a href="https://www.metabolicagent.com.cn/">Website ↗</a></strong>
+  &nbsp;·&nbsp;
+  <a href="#documentation">Documentation</a>
+  &nbsp;·&nbsp;
+  <a href="#quick-start">Quick Start</a>
 </p>
 
-![知识图谱引导的代谢工程智能体研究路线。智能体借助代谢知识图谱分析候选增产策略，拟在裂殖壶菌油脂和大肠杆菌番茄红素生产中验证。](docs/assets/research-map.png)
+<p align="center">
+  <a href="https://www.metabolicagent.com.cn/">
+    <img src="docs/assets/hero-banner.jpg" width="100%" alt="打开 Metabolic Agent 在线工作台">
+  </a>
+</p>
 
-Metabolic Agent 帮助研究者检索代谢工程文献、核对实验数据并整理证据。你可以按宿主或产物筛选论文，围绕单篇论文提问，或把不同研究的实验记录并排列出，逐项核对指标、单位和对照。
+## Overview
 
-[全量知识库](docs/FULL_LIBRARY.md)的基准版本收录 **46,174 篇论文**和 **816,767 条自动提取的实验记录**，其中 **43,178 篇论文**可查阅原文。仓库提供应用代码和测试，论文、数据库和索引需另行准备。
+Metabolic Agent 帮助研究者查找代谢工程文献、比较实验结果并评估候选策略。它根据研究问题规划检索，结合知识图谱和论文原文整理不同研究的宿主、实验条件与对照。研究者可以从回答中的引用回到原文，逐项核对证据。
 
-## 使用示例
+[知识库基准版本](docs/FULL_LIBRARY.md)收录 **46,174 篇论文**，其中 **43,178&nbsp;篇**可查阅原文。系统从中自动提取了 **816,767&nbsp;条**实验记录。
 
-> 文中的乳酸浓度是作者实测的，还是引自其他研究？请给出原句，保留单位和误差项。
+<p align="center">
+  <img src="docs/assets/research-map.png" width="100%"
+       alt="研究路线图。评估知识图谱能否改善候选策略设计，并在两个拟验证场景中检验预期效果。">
+</p>
 
-1. 在「全量知识库」中检索 `lactate`。选中一篇有原文的论文，点击「**就这篇提问**」，在草稿中补上问题并发送。
-2. 打开回答中的引用查看上下文。也可以点击「查看完整记录」，找到对应引句，选择「**核对这条引句的原文**」。
-3. 点击「**加入证据夹**」，在对比矩阵中检查指标、对照和缺失项，再导出 Markdown 或 Word 报告。
+## Key Features
 
-### 核对引用来源
+在[问答模式](docs/AGENT_GUIDE.md#working-modes)中查阅论文、核对引用，或切换到任务模式，分析上传的数据并生成图表。
 
-回答中的 `[E1]` 指向知识库证据，例如一条实验记录或一段论文原文。`[M1]` 则指向你上传的材料，例如 PDF 论文、Word 文档或 Excel 表格。
+<p align="center">
+  <img src="docs/assets/agent-capabilities.svg" width="100%"
+       alt="六项能力涵盖任务规划与记忆、候选策略分析、图谱检索、引用核对、数据分析和跨研究比较。">
+</p>
 
-如果页面提示「按表格编号找到原文候选」，说明系统找到了表号，尚未匹配到引句。引用数值前，请核对表格的行、列和单位。即使找到了原句，仍需判断它支持哪些字段。详见[证据与原文定位](docs/EVIDENCE.md)。
+## Quick Start
 
-### 比较三种检索模式
+打开 **[Metabolic Agent 在线工作台](https://www.metabolicagent.com.cn/)** 并登录。
+在「全量知识库」检索 `lactate`，选择一篇可查阅原文的论文，点击「就这篇提问」。
 
-在「检索对照」中提交同一个问题，便可并排查看「不查知识库」「只用文本检索」「文本加图谱」三组回答、引用和模型核验结果。对照会消耗站点模型额度，批量结果可导出为 CSV。
+> 文中报告的乳酸浓度是多少？请给出原句，保留单位和误差项。能判断这是作者实测的结果吗？
 
-## 离线试用
+**回答示例** · 以下使用[离线示例](docs/AGENT_GUIDE.md#offline-example)中的模拟数据。
 
-在仓库根目录用 Bash 和 Python 3.11 试用[引句定位](metabolic-agent/backend/app/library/quote_location.py)。示例只用标准库和演示数据。
+> 乳酸浓度为 **6.2 ± 0.23 mM** `[E1]`。
+>
+> “The lactate concentration was 6.2 ± 0.23 mM.”
+>
+> 这句话没有说明数据来源。判断是否为作者实测，还需核对上下文中的实验描述和引文。
+
+点击回答中的 `[E1]` 查看出处。要比较多篇论文，可将记录加入「证据夹」，并排核对指标、单位与对照。
+
+## Installation
+
+在 Linux 上激活 Python 3.11 环境后，从仓库根目录安装依赖并首次生成配置。
 
 ```bash
-PYTHONPATH=metabolic-agent/backend python - <<'PY'
-from app.library.quote_location import locate_quote
-
-source = r"The lactate concentration was $6.2 \pm 0.23$ mM."
-quote = "The lactate concentration was 6.2 ± 0.23 mM."
-
-match = locate_quote(source, quote)
-print(match["method"])
-print(source[match["start"]:match["end"]])
-print(locate_quote(source, quote.replace("6.2", "9.2")))
-PY
+python -m pip install \
+  -r requirements-server.txt
+python scripts/serve.py --prepare
 ```
 
-```text
-format_normalized_quote
-The lactate concentration was $6.2 \pm 0.23$ mM.
-None
-```
+仓库不含论文原文、数据库和索引。
+请按 [Linux 启动指南](docs/SERVER.md)配置本地数据，或接入已有的[只读知识服务](docs/KNOWLEDGE_API.md)。
 
-定位器识别出 `\pm` 和 `±` 的排版差异，返回原文中的字符位置。把 `6.2` 换成 `9.2` 后，同一句话就匹配不上了。更多示例见[引句定位测试](tests/test_library_evidence.py)。
+## Roadmap
 
-## 部署与开发
+- **系统评估** · 比较三种检索模式，看哪些证据能支持智能体提出的候选策略。
+- **实验验证** · 计划在裂殖壶菌油脂和大肠杆菌番茄红素两个场景中检验候选策略。
+- **工具扩展** · 探索多智能体协作与基因组尺度代谢模型的接入。
 
-| 模块 | 从这里开始 |
+## Documentation
+
+| 主题 | 文档 |
 | --- | --- |
-| Linux | 参考 [Linux 启动指南](docs/SERVER.md)准备 Python 3.11、PostgreSQL 和 pgvector。 |
-| 模型 | [配置模板](configs/server.env.example)默认启用模拟模式。接入模型服务后，管理员可[切换站点默认模型](ARCHITECTURE.md#站点默认模型)。 |
-| 数据 | 连接[只读知识服务](docs/KNOWLEDGE_API.md)，或用已有数据构建[全量索引](docs/FULL_LIBRARY.md)和[引句汇总](docs/EVIDENCE.md)。 |
-| 版本 | 每轮问答固定一个知识版本。更新后仍可回看引用和收藏快照。详见[版本发布与回退](docs/KNOWLEDGE_RELEASES.md)。 |
-| 部署 | [部署指南](docs/DEPLOYMENT.md)包含 Nginx 和 systemd 模板。请勿提交私有配置或密钥。 |
+| 使用指南 | [取证流程] · [检索对照] |
+| 知识库 | [术语检索] · [原文定位] · [知识图谱] |
+| 工具 | [MCP 工具] · [科研技能] |
+| 系统架构 | [架构图] · [设计说明] |
+| 开发部署 | [部署指南] · [离线测试] |
 
-在独立的 Python 3.11 环境中运行与 [CI](.github/workflows/ci.yml) 相同的离线测试。
-
-```bash
-python -m pip install -r requirements-server.txt
-python scripts/run_unit_tests.py --output outputs/ci/unit.json
-```
-
-代码导航 · [Agent 工具](metabolic-agent/backend/app/agent/tools.py) · [知识库查询](metabolic-agent/backend/app/library/) · [证据报告](metabolic-agent/backend/app/routers/evidence.py) · [前端组件](metabolic-agent/frontend/library/) · [前端构建说明](ARCHITECTURE.md#full-library)
+[取证流程]: docs/AGENT_GUIDE.md
+[检索对照]: docs/AGENT_GUIDE.md#retrieval-comparison
+[术语检索]: docs/scientific-search.md
+[原文定位]: docs/EVIDENCE.md
+[知识图谱]: docs/NEO4J.md
+[MCP 工具]: docs/AGENT_GUIDE.md#mcp-tools
+[科研技能]: docs/AGENT_GUIDE.md#skills
+[架构图]: docs/AGENT_GUIDE.md#architecture
+[设计说明]: ARCHITECTURE.md
+[部署指南]: docs/DEPLOYMENT.md
+[离线测试]: docs/AGENT_GUIDE.md#development

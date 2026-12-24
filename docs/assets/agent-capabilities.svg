@@ -1,0 +1,162 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="580" viewBox="0 0 960 580" fill="none" role="img" aria-labelledby="cap-title cap-desc">
+  <title id="cap-title">代谢工程智能体全景能力版图</title>
+  <desc id="cap-desc">全面展示代谢工程智能体围绕自主规划、通路与菌株改造设计、全量科学检索与图谱消歧、防幻觉事实核验、沙箱计算与多模态分析、证据决策与评测闭环六大核心能力，以及面向 DBTL 代谢工程全周期的演进路线。</desc>
+  <defs>
+    <pattern id="cap-dots" width="18" height="18" patternUnits="userSpaceOnUse">
+      <circle cx="9" cy="9" r="1" fill="#7D968E" opacity="0.20"/>
+    </pattern>
+    <clipPath id="cap-frame">
+      <rect x="0.5" y="0.5" width="959" height="579" rx="20"/>
+    </clipPath>
+    <filter id="cap-shadow" x="-3%" y="-5%" width="106%" height="114%">
+      <feDropShadow dx="0" dy="3" stdDeviation="5" flood-color="#16433C" flood-opacity="0.06"/>
+    </filter>
+    <linearGradient id="cap-banner" x1="0" y1="0" x2="960" y2="0" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#16433C"/>
+      <stop offset="60%" stop-color="#1E5A4F"/>
+      <stop offset="100%" stop-color="#286F5F"/>
+    </linearGradient>
+    <style>
+      .sans { font-family: -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans SC', 'Segoe UI', sans-serif; }
+      .mono { font-family: 'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace; }
+    </style>
+  </defs>
+
+  <g clip-path="url(#cap-frame)">
+    <!-- Canvas -->
+    <rect width="960" height="580" fill="#F7FAF8"/>
+    <rect width="960" height="580" fill="url(#cap-dots)"/>
+
+    <!-- Top Header Strip -->
+    <rect width="960" height="72" fill="url(#cap-banner)"/>
+    <text x="30" y="33" class="sans" font-size="17" font-weight="700" fill="#FFFFFF">代谢工程智能体 · 六大核心能力全景</text>
+    <text x="30" y="54" class="sans" font-size="11.5" fill="#C4E9DB">从科研问题到证据报告，按任务需要规划检索、比较研究、分析数据和核对引用</text>
+    <rect x="748" y="21" width="184" height="30" rx="15" fill="#2A7465" stroke="#ACFFDB" stroke-opacity="0.4"/>
+    <text x="840" y="40" text-anchor="middle" class="mono" font-size="11" font-weight="700" fill="#ACFFDB">AGENT CAPABILITIES</text>
+
+    <!-- ==================== ROW 1 (3 CARDS) ==================== -->
+
+    <!-- Card 1: Autonomous Planning -->
+    <g filter="url(#cap-shadow)">
+      <rect x="28" y="90" width="290" height="170" rx="14" fill="#FFFFFF" stroke="#D1E2DA" stroke-width="1.2"/>
+    </g>
+    <rect x="42" y="104" width="34" height="34" rx="9" fill="#E8F5EF"/>
+    <circle cx="59" cy="121" r="9" stroke="#16433C" stroke-width="2" fill="none"/>
+    <path d="M59 115 L63 121 L59 127 L55 121 Z" fill="#226B5D"/>
+    <text x="86" y="119" class="sans" font-size="14" font-weight="700" fill="#16433C">自主科研规划与记忆</text>
+    <text x="86" y="135" class="mono" font-size="9.5" fill="#5A726B">Autonomous Planning &amp; Memory</text>
+    <line x1="42" y1="149" x2="304" y2="149" stroke="#E8F0EC" stroke-width="1"/>
+    <text x="42" y="170" class="sans" font-size="11.5" fill="#2B403A">• 自动拆解复杂代谢工程研究目标</text>
+    <text x="42" y="191" class="sans" font-size="11.5" fill="#2B403A">• 动态调度多源 MCP 工具与 5 大技能</text>
+    <text x="42" y="212" class="sans" font-size="11.5" fill="#2B403A">• 需求模糊时主动发起交互反问确认</text>
+    <rect x="42" y="226" width="262" height="22" rx="6" fill="#F2F8F5"/>
+    <text x="173" y="241" text-anchor="middle" class="sans" font-size="10" font-weight="600" fill="#1E5A4F">支持 用户 / 项目 / 会话 三级长期科研记忆</text>
+
+    <!-- Card 2: Pathway & Strain Design -->
+    <g filter="url(#cap-shadow)">
+      <rect x="335" y="90" width="290" height="170" rx="14" fill="#FFFFFF" stroke="#226B5D" stroke-width="1.4"/>
+    </g>
+    <rect x="349" y="104" width="34" height="34" rx="9" fill="#16433C"/>
+    <path d="M356 128 L363 114 L369 124 L376 113" stroke="#ACFFDB" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="363" cy="114" r="2.2" fill="#C2E881"/>
+    <circle cx="376" cy="113" r="2.2" fill="#C2E881"/>
+    <text x="393" y="119" class="sans" font-size="14" font-weight="700" fill="#16433C">代谢通路与菌株策略设计</text>
+    <text x="393" y="135" class="mono" font-size="9.5" fill="#226B5D">Pathway &amp; Strain Engineering</text>
+    <line x1="349" y1="149" x2="611" y2="149" stroke="#E2EFE9" stroke-width="1"/>
+    <text x="349" y="170" class="sans" font-size="11.5" fill="#2B403A">• 宿主选型与起始底盘菌株对比推荐</text>
+    <text x="349" y="191" class="sans" font-size="11.5" fill="#2B403A">• 汇总过表达/敲除/异源通路改造靶点</text>
+    <text x="349" y="212" class="sans" font-size="11.5" fill="#2B403A">• 综合发酵条件与对照生成候选增产方案</text>
+    <rect x="349" y="226" width="262" height="22" rx="6" fill="#EBF8E1"/>
+    <text x="480" y="241" text-anchor="middle" class="sans" font-size="10" font-weight="700" fill="#355A10">区分「已发表实验事实」与「智能体推断」</text>
+
+    <!-- Card 3: Scientific KG & Search -->
+    <g filter="url(#cap-shadow)">
+      <rect x="642" y="90" width="290" height="170" rx="14" fill="#FFFFFF" stroke="#D1E2DA" stroke-width="1.2"/>
+    </g>
+    <rect x="656" y="104" width="34" height="34" rx="9" fill="#E8F5EF"/>
+    <circle cx="671" cy="119" r="7" stroke="#16433C" stroke-width="2" fill="none"/>
+    <line x1="676" y1="124" x2="682" y2="130" stroke="#16433C" stroke-width="2.2" stroke-linecap="round"/>
+    <text x="700" y="119" class="sans" font-size="14" font-weight="700" fill="#16433C">图谱消歧与科学记号检索</text>
+    <text x="700" y="135" class="mono" font-size="9.5" fill="#5A726B">KG Disambiguation &amp; Notation</text>
+    <line x1="656" y1="149" x2="918" y2="149" stroke="#E8F0EC" stroke-width="1"/>
+    <text x="656" y="170" class="sans" font-size="11.5" fill="#2B403A">• 关联 46,174 篇论文与 816,767 条记录</text>
+    <text x="656" y="191" class="sans" font-size="11.5" fill="#2B403A">• 核对脂质双键位点与数值误差项</text>
+    <text x="656" y="212" class="sans" font-size="11.5" fill="#2B403A">• 按产物/底物角色检索并隔离参考文献</text>
+    <rect x="656" y="226" width="262" height="22" rx="6" fill="#F2F8F5"/>
+    <text x="787" y="241" text-anchor="middle" class="mono" font-size="10" font-weight="600" fill="#1E5A4F">C16:1 n-7 · FA 16:1(9Z) · 产物:1,3-PDO</text>
+
+    <!-- ==================== ROW 2 (3 CARDS) ==================== -->
+
+    <!-- Card 4: Verifiable Provenance -->
+    <g filter="url(#cap-shadow)">
+      <rect x="28" y="276" width="290" height="170" rx="14" fill="#FFFFFF" stroke="#D1E2DA" stroke-width="1.2"/>
+    </g>
+    <rect x="42" y="290" width="34" height="34" rx="9" fill="#FFF7DF"/>
+    <path d="M51 307 L57 313 L68 300" stroke="#A67400" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="86" y="305" class="sans" font-size="14" font-weight="700" fill="#16433C">引用追溯与模型核验</text>
+    <text x="86" y="321" class="mono" font-size="9.5" fill="#8A6100">Self-Verification &amp; Provenance</text>
+    <line x1="42" y1="335" x2="304" y2="335" stroke="#E8F0EC" stroke-width="1"/>
+    <text x="42" y="356" class="sans" font-size="11.5" fill="#2B403A">• 仅工具真实登记的 [E#]/[M#] 可入正文</text>
+    <text x="42" y="377" class="sans" font-size="11.5" fill="#2B403A">• 兼容 LaTeX 排版差异，定位原文</text>
+    <text x="42" y="398" class="sans" font-size="11.5" fill="#2B403A">• 可选模型核验与后续问题建议</text>
+    <rect x="42" y="412" width="262" height="22" rx="6" fill="#FFF9E6"/>
+    <text x="173" y="427" text-anchor="middle" class="mono" font-size="9.5" font-weight="700" fill="#8A6100">supported · partial · unsupported · unchecked</text>
+
+    <!-- Card 5: Sandbox & Multimodal -->
+    <g filter="url(#cap-shadow)">
+      <rect x="335" y="276" width="290" height="170" rx="14" fill="#FFFFFF" stroke="#D1E2DA" stroke-width="1.2"/>
+    </g>
+    <rect x="349" y="290" width="34" height="34" rx="9" fill="#EFF6FF"/>
+    <path d="M358 302 L354 307 L358 312 M374 302 L378 307 L374 312 M368 300 L364 314" stroke="#2563EB" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="393" y="305" class="sans" font-size="14" font-weight="700" fill="#16433C">沙箱数据分析与多模态读图</text>
+    <text x="393" y="321" class="mono" font-size="9.5" fill="#2563EB">Task Sandbox &amp; Vision Reader</text>
+    <line x1="349" y1="335" x2="611" y2="335" stroke="#E8F0EC" stroke-width="1"/>
+    <text x="349" y="356" class="sans" font-size="11.5" fill="#2B403A">• 问答(只读) / 任务(沙箱执行)双模式切换</text>
+    <text x="349" y="377" class="sans" font-size="11.5" fill="#2B403A">• Python/pandas 统计发酵数据表并绘图</text>
+    <text x="349" y="398" class="sans" font-size="11.5" fill="#2B403A">• 独立视觉模型解析曲线、电泳与通路图</text>
+    <rect x="349" y="412" width="262" height="22" rx="6" fill="#EFF6FF"/>
+    <text x="480" y="427" text-anchor="middle" class="sans" font-size="10" font-weight="600" fill="#1E40AF">支持 PDF / Excel / CSV / Word / PPT / 图片</text>
+
+    <!-- Card 6: Evidence Matrix & 3-Arm Eval -->
+    <g filter="url(#cap-shadow)">
+      <rect x="642" y="276" width="290" height="170" rx="14" fill="#FFFFFF" stroke="#D1E2DA" stroke-width="1.2"/>
+    </g>
+    <rect x="656" y="290" width="34" height="34" rx="9" fill="#E8F5EF"/>
+    <rect x="662" y="297" width="9" height="9" rx="2" fill="#16433C"/>
+    <rect x="674" y="297" width="9" height="9" rx="2" fill="#52B097"/>
+    <rect x="662" y="309" width="9" height="9" rx="2" fill="#C2E881"/>
+    <rect x="674" y="309" width="9" height="9" rx="2" fill="#FFC940"/>
+    <text x="700" y="305" class="sans" font-size="14" font-weight="700" fill="#16433C">证据决策矩阵与消融评测</text>
+    <text x="700" y="321" class="mono" font-size="9.5" fill="#5A726B">Evidence Matrix &amp; 3-Arm Eval</text>
+    <line x1="656" y1="335" x2="918" y2="335" stroke="#E8F0EC" stroke-width="1"/>
+    <text x="656" y="356" class="sans" font-size="11.5" fill="#2B403A">• 按项目沉淀 9 维实验对比矩阵与缺口统计</text>
+    <text x="656" y="377" class="sans" font-size="11.5" fill="#2B403A">• 一键生成并导出 Markdown / Word 报告</text>
+    <text x="656" y="398" class="sans" font-size="11.5" fill="#2B403A">• 比较三种检索模式并导出 CSV</text>
+    <rect x="656" y="412" width="262" height="22" rx="6" fill="#F2F8F5"/>
+    <text x="787" y="427" text-anchor="middle" class="sans" font-size="10" font-weight="600" fill="#1E5A4F">不查库 vs 纯文本 vs 文本+图谱 并排评测</text>
+
+    <!-- ==================== BOTTOM BAR: DBTL LIFECYCLE & ROADMAP ==================== -->
+    <g filter="url(#cap-shadow)">
+      <rect x="28" y="464" width="904" height="94" rx="14" fill="#16433C"/>
+    </g>
+    <text x="46" y="487" class="sans" font-size="12" font-weight="700" fill="#ACFFDB">面向代谢工程 DBTL 全周期的智能体演进蓝图（Design · Build · Test · Learn）</text>
+
+    <!-- 4 DBTL Pills -->
+    <rect x="46" y="498" width="206" height="46" rx="9" fill="#215B50" stroke="#6BD9B3" stroke-opacity="0.45"/>
+    <text x="58" y="516" class="sans" font-size="11.5" font-weight="700" fill="#FFFFFF">Design · 理性设计</text>
+    <text x="58" y="533" class="sans" font-size="10" fill="#CBECE0">宿主选型 · 基因靶点 · 工艺推演</text>
+
+    <rect x="266" y="498" width="206" height="46" rx="9" fill="#215B50" stroke="#6BD9B3" stroke-opacity="0.45"/>
+    <text x="278" y="516" class="sans" font-size="11.5" font-weight="700" fill="#FFFFFF">Build &amp; Test · 实验协同</text>
+    <text x="278" y="533" class="sans" font-size="10" fill="#CBECE0">对照核查 · 发酵表分析 · 多模态读图</text>
+
+    <rect x="486" y="498" width="206" height="46" rx="9" fill="#215B50" stroke="#C2E881" stroke-opacity="0.55"/>
+    <text x="498" y="516" class="sans" font-size="11.5" font-weight="700" fill="#C2E881">Learn · 证据与知识沉淀</text>
+    <text x="498" y="533" class="sans" font-size="10" fill="#E3F5B8">9 维矩阵 · 三路评测 · 项目记忆</text>
+
+    <rect x="706" y="498" width="210" height="46" rx="9" fill="#1D4B43" stroke="#FFC940" stroke-width="1" stroke-dasharray="4 3"/>
+    <text x="718" y="516" class="sans" font-size="11.5" font-weight="700" fill="#FFC940">Roadmap · 持续演进</text>
+    <text x="718" y="533" class="sans" font-size="10" fill="#FDE6A8">GEM/FBA 模拟 · 酶设计 · 多智能体</text>
+  </g>
+  <rect x="0.5" y="0.5" width="959" height="579" rx="20" stroke="#C0D4CB" stroke-width="1"/>
+</svg>

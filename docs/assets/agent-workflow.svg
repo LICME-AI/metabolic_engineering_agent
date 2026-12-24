@@ -1,0 +1,228 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="528" viewBox="0 0 960 528" fill="none" role="img" aria-labelledby="wf-title wf-desc">
+  <title id="wf-title">Metabolic Agent 端到端可验证科研取证闭环</title>
+  <desc id="wf-desc">展示代谢工程智能体从科学意图规划、图谱与文献多路取证、原文坐标定位与引用清洗、后置引用核验，到证据夹 9 维对比与报告导出的完整闭环。</desc>
+  <defs>
+    <pattern id="wf-dots" width="18" height="18" patternUnits="userSpaceOnUse">
+      <circle cx="9" cy="9" r="1" fill="#7D968E" opacity="0.22"/>
+    </pattern>
+    <clipPath id="wf-frame">
+      <rect x="0.5" y="0.5" width="959" height="527" rx="20"/>
+    </clipPath>
+    <filter id="wf-shadow" x="-4%" y="-6%" width="108%" height="118%">
+      <feDropShadow dx="0" dy="3" stdDeviation="5" flood-color="#16433C" flood-opacity="0.06"/>
+    </filter>
+    <linearGradient id="wf-head-grad" x1="0" y1="0" x2="960" y2="0" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#EBF7F2"/>
+      <stop offset="55%" stop-color="#F6FAF8"/>
+      <stop offset="100%" stop-color="#F2F9E4"/>
+    </linearGradient>
+    <marker id="wf-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M1 1.5 L8.5 5 L1 8.5" fill="none" stroke="#226B5D" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+    <style>
+      .sans { font-family: -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans SC', 'Segoe UI', sans-serif; }
+      .mono { font-family: 'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace; }
+    </style>
+  </defs>
+
+  <g clip-path="url(#wf-frame)">
+    <!-- Background -->
+    <rect width="960" height="528" fill="#F7FAF8"/>
+    <rect width="960" height="528" fill="url(#wf-dots)"/>
+    <rect width="960" height="62" fill="url(#wf-head-grad)"/>
+    <line x1="0" y1="62" x2="960" y2="62" stroke="#DCE8E2" stroke-width="1"/>
+
+    <!-- Header -->
+    <g transform="translate(28, 17)">
+      <rect width="28" height="28" rx="7" fill="#16433C"/>
+      <path d="M18 0h3a7 7 0 0 1 7 7v3h-6a4 4 0 0 1-4-4V0Z" fill="#C2E881"/>
+      <path d="M7 20l4.5-10 4.5 7 3.5-4.5 3.5 7.5" stroke="#ACFFDB" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+    <text x="68" y="32" class="sans" font-size="16" font-weight="700" fill="#16433C">端到端可验证科研取证闭环</text>
+    <text x="68" y="50" class="sans" font-size="11.5" fill="#4D665F">从代谢工程提问出发，串联图谱消歧、原文定位、引用清洗、模型核验与结构化报告导出</text>
+
+    <rect x="756" y="18" width="176" height="26" rx="13" fill="#16433C"/>
+    <text x="844" y="35" text-anchor="middle" class="mono" font-size="11" font-weight="600" fill="#ACFFDB">EVIDENCE-FIRST LOOP</text>
+
+    <!-- Prompt Input Bar -->
+    <g filter="url(#wf-shadow)">
+      <rect x="28" y="76" width="904" height="44" rx="12" fill="#FFFFFF" stroke="#CFE1D9" stroke-width="1.2"/>
+    </g>
+    <rect x="38" y="85" width="76" height="26" rx="7" fill="#16433C"/>
+    <text x="76" y="102" text-anchor="middle" class="sans" font-size="11.5" font-weight="600" fill="#ACFFDB">科研提问</text>
+    <text x="128" y="103" class="sans" font-size="13" font-weight="600" fill="#182B26">“酿酒酵母生产对香豆酸：已有滴度水平、核心基因改造策略与对照基线？”</text>
+
+    <rect x="652" y="86" width="118" height="24" rx="6" fill="#E9F6F0" stroke="#BFE2D4" stroke-width="1"/>
+    <text x="711" y="102" text-anchor="middle" class="sans" font-size="10.5" font-weight="600" fill="#1B564A">QA 问答 / Task 沙箱</text>
+    <rect x="778" y="86" width="142" height="24" rx="6" fill="#FFF7DF" stroke="#F0D075" stroke-width="1"/>
+    <text x="849" y="102" text-anchor="middle" class="sans" font-size="10.5" font-weight="600" fill="#8A6100">固定知识版本 · SHA-256</text>
+
+    <!-- ==================== ROW 1: STEPS 01, 02, 03 ==================== -->
+
+    <!-- Step 01 -->
+    <g filter="url(#wf-shadow)">
+      <rect x="28" y="138" width="282" height="172" rx="14" fill="#FFFFFF" stroke="#D5E3DC" stroke-width="1.2"/>
+    </g>
+    <rect x="28" y="138" width="282" height="36" rx="14" fill="#EFF7F3"/>
+    <rect x="28" y="160" width="282" height="14" fill="#EFF7F3"/>
+    <line x1="28" y1="174" x2="310" y2="174" stroke="#DCE9E3" stroke-width="1"/>
+    <rect x="40" y="146" width="28" height="20" rx="6" fill="#16433C"/>
+    <text x="54" y="160" text-anchor="middle" class="mono" font-size="11" font-weight="700" fill="#C2E881">01</text>
+    <text x="78" y="161" class="sans" font-size="13.5" font-weight="700" fill="#16433C">科学意图规划与技能加载</text>
+
+    <text x="42" y="196" class="sans" font-size="11.5" fill="#354C46">拆解宿主、产物、基因改造与测量指标，</text>
+    <text x="42" y="213" class="sans" font-size="11.5" fill="#354C46">按任务类型加载版本化科研技能：</text>
+
+    <!-- Skill pills -->
+    <rect x="42" y="225" width="118" height="23" rx="6" fill="#E8F5EF" stroke="#C5E3D6" stroke-width="1"/>
+    <text x="101" y="240" text-anchor="middle" class="mono" font-size="10.5" font-weight="600" fill="#16433C">kb-retrieval</text>
+    <rect x="168" y="225" width="126" height="23" rx="6" fill="#E8F5EF" stroke="#C5E3D6" stroke-width="1"/>
+    <text x="231" y="240" text-anchor="middle" class="mono" font-size="10.5" font-weight="600" fill="#16433C">paper-reading</text>
+
+    <rect x="42" y="254" width="128" height="23" rx="6" fill="#E8F5EF" stroke="#C5E3D6" stroke-width="1"/>
+    <text x="106" y="269" text-anchor="middle" class="mono" font-size="10.5" font-weight="600" fill="#16433C">evidence-compare</text>
+    <rect x="178" y="254" width="116" height="23" rx="6" fill="#F1F8E2" stroke="#CFE69D" stroke-width="1"/>
+    <text x="236" y="269" text-anchor="middle" class="mono" font-size="10.5" font-weight="600" fill="#3C5E14">report-writing</text>
+
+    <text x="42" y="297" class="sans" font-size="10.5" fill="#647B74">按作用域加载记忆（用户 / 项目 / 会话）</text>
+
+    <!-- Arrow 01 -> 02 -->
+    <line x1="312" y1="224" x2="334" y2="224" stroke="#226B5D" stroke-width="2" marker-end="url(#wf-arrow)"/>
+
+    <!-- Step 02 -->
+    <g filter="url(#wf-shadow)">
+      <rect x="339" y="138" width="282" height="172" rx="14" fill="#FFFFFF" stroke="#D5E3DC" stroke-width="1.2"/>
+    </g>
+    <rect x="339" y="138" width="282" height="36" rx="14" fill="#EFF7F3"/>
+    <rect x="339" y="160" width="282" height="14" fill="#EFF7F3"/>
+    <line x1="339" y1="174" x2="621" y2="174" stroke="#DCE9E3" stroke-width="1"/>
+    <rect x="351" y="146" width="28" height="20" rx="6" fill="#16433C"/>
+    <text x="365" y="160" text-anchor="middle" class="mono" font-size="11" font-weight="700" fill="#C2E881">02</text>
+    <text x="389" y="161" class="sans" font-size="13.5" font-weight="700" fill="#16433C">图谱 × 文献 × 材料多路取证</text>
+
+    <!-- Channel 1 -->
+    <rect x="353" y="185" width="254" height="34" rx="8" fill="#F4FAF7" stroke="#D4E8DF" stroke-width="1"/>
+    <circle cx="366" cy="202" r="4" fill="#226B5D"/>
+    <text x="377" y="199" class="sans" font-size="11" font-weight="700" fill="#16433C">代谢知识图谱</text>
+    <text x="452" y="199" class="mono" font-size="9.5" fill="#226B5D">neo4j_search · kb_entity</text>
+    <text x="377" y="213" class="sans" font-size="9.8" fill="#5D746D">V7.8 核查版身份消歧，区分 direct 与语境关系</text>
+
+    <!-- Channel 2 -->
+    <rect x="353" y="225" width="254" height="34" rx="8" fill="#F4FAF7" stroke="#D4E8DF" stroke-width="1"/>
+    <circle cx="366" cy="242" r="4" fill="#226B5D"/>
+    <text x="377" y="239" class="sans" font-size="11" font-weight="700" fill="#16433C">全量文献与原文</text>
+    <text x="462" y="239" class="mono" font-size="9.5" fill="#226B5D">kb_search · kb_read_source</text>
+    <text x="377" y="253" class="sans" font-size="9.8" fill="#5D746D">核对脂质位点与数值单位，隔离参考文献</text>
+
+    <!-- Channel 3 -->
+    <rect x="353" y="265" width="254" height="34" rx="8" fill="#F2F7FE" stroke="#C8DDF8" stroke-width="1"/>
+    <circle cx="366" cy="282" r="4" fill="#2563EB"/>
+    <text x="377" y="279" class="sans" font-size="11" font-weight="700" fill="#1E3A8A">用户材料 &amp; 看图</text>
+    <text x="470" y="279" class="mono" font-size="9.5" fill="#2563EB">material_read [M#]</text>
+    <text x="377" y="293" class="sans" font-size="9.8" fill="#475D8A">解析 PDF / Excel / Word / 曲线电泳图片</text>
+
+    <!-- Arrow 02 -> 03 -->
+    <line x1="623" y1="224" x2="645" y2="224" stroke="#226B5D" stroke-width="2" marker-end="url(#wf-arrow)"/>
+
+    <!-- Step 03 -->
+    <g filter="url(#wf-shadow)">
+      <rect x="650" y="138" width="282" height="172" rx="14" fill="#FFFFFF" stroke="#D5E3DC" stroke-width="1.2"/>
+    </g>
+    <rect x="650" y="138" width="282" height="36" rx="14" fill="#EFF7F3"/>
+    <rect x="650" y="160" width="282" height="14" fill="#EFF7F3"/>
+    <line x1="650" y1="174" x2="932" y2="174" stroke="#DCE9E3" stroke-width="1"/>
+    <rect x="662" y="146" width="28" height="20" rx="6" fill="#16433C"/>
+    <text x="676" y="160" text-anchor="middle" class="mono" font-size="11" font-weight="700" fill="#C2E881">03</text>
+    <text x="700" y="161" class="sans" font-size="13.5" font-weight="700" fill="#16433C">坐标定位与强制引用清洗</text>
+
+    <!-- Citation Badges Visual -->
+    <rect x="664" y="186" width="42" height="24" rx="6" fill="#FFC940"/>
+    <text x="685" y="202" text-anchor="middle" class="mono" font-size="12" font-weight="700" fill="#171819">E1</text>
+    <rect x="712" y="186" width="42" height="24" rx="6" fill="#FFC940"/>
+    <text x="733" y="202" text-anchor="middle" class="mono" font-size="12" font-weight="700" fill="#171819">E2</text>
+    <rect x="760" y="186" width="46" height="24" rx="6" fill="#DBEAFE" stroke="#93C5FD" stroke-width="1"/>
+    <text x="783" y="202" text-anchor="middle" class="mono" font-size="12" font-weight="700" fill="#1E40AF">M1</text>
+    <rect x="814" y="186" width="104" height="24" rx="6" fill="#FEF2F2" stroke="#FECACA" stroke-width="1"/>
+    <text x="866" y="202" text-anchor="middle" class="sans" font-size="10.5" font-weight="600" fill="#B91C1C">✕ 剔除未知编号</text>
+
+    <text x="664" y="232" class="sans" font-size="11" fill="#233832">• <tspan class="mono" font-size="10" fill="#16433C">quote_location.py</tspan> 兼容 LaTeX 排版差异</text>
+    <text x="664" y="253" class="sans" font-size="11" fill="#233832">• <tspan class="mono" font-size="10" fill="#16433C">clean_citations</tspan> 剔除未登记引用编号</text>
+    <text x="664" y="274" class="sans" font-size="11" fill="#233832">• 区分已定位原句与章节/表图阅读候选</text>
+    <text x="664" y="296" class="sans" font-size="10.2" fill="#647B74">每条引用持久化不可变快照，切版不改写历史</text>
+
+    <!-- Serpentine Connector 03 -> 04 -->
+    <path d="M 791 310 L 791 324 Q 791 330 785 330 L 252 330 Q 246 330 246 336 L 246 344" fill="none" stroke="#226B5D" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#wf-arrow)"/>
+
+    <!-- ==================== ROW 2: STEPS 04 & 05 ==================== -->
+
+    <!-- Step 04 -->
+    <g filter="url(#wf-shadow)">
+      <rect x="28" y="348" width="436" height="156" rx="14" fill="#FFFFFF" stroke="#D5E3DC" stroke-width="1.2"/>
+    </g>
+    <rect x="28" y="348" width="436" height="36" rx="14" fill="#EFF7F3"/>
+    <rect x="28" y="370" width="436" height="14" fill="#EFF7F3"/>
+    <line x1="28" y1="384" x2="464" y2="384" stroke="#DCE9E3" stroke-width="1"/>
+    <rect x="40" y="356" width="28" height="20" rx="6" fill="#16433C"/>
+    <text x="54" y="370" text-anchor="middle" class="mono" font-size="11" font-weight="700" fill="#C2E881">04</text>
+    <text x="78" y="371" class="sans" font-size="13.5" font-weight="700" fill="#16433C">后置引用核验与科研追问（可选）</text>
+    <rect x="352" y="356" width="100" height="20" rx="6" fill="#FFFFFF" stroke="#C5DDD3" stroke-width="1"/>
+    <text x="402" y="370" text-anchor="middle" class="mono" font-size="10" font-weight="600" fill="#226B5D">verify.py</text>
+
+    <text x="44" y="405" class="sans" font-size="11.5" fill="#354C46">启用后最多抽取 8 条关键判断，模型根据引用内容标注四类核验状态</text>
+
+    <!-- 4 Verdict Pills -->
+    <rect x="44" y="418" width="96" height="38" rx="8" fill="#DCFCE7" stroke="#86EFAC" stroke-width="1"/>
+    <text x="92" y="434" text-anchor="middle" class="mono" font-size="10.5" font-weight="700" fill="#166534">supported</text>
+    <text x="92" y="449" text-anchor="middle" class="sans" font-size="10" fill="#15803D">原文明确支持</text>
+
+    <rect x="148" y="418" width="96" height="38" rx="8" fill="#FEF3C7" stroke="#FCD34D" stroke-width="1"/>
+    <text x="196" y="434" text-anchor="middle" class="mono" font-size="10.5" font-weight="700" fill="#92400E">partial</text>
+    <text x="196" y="449" text-anchor="middle" class="sans" font-size="10" fill="#B45309">仅支持一部分</text>
+
+    <rect x="252" y="418" width="96" height="38" rx="8" fill="#FEE2E2" stroke="#FCA5A5" stroke-width="1"/>
+    <text x="300" y="434" text-anchor="middle" class="mono" font-size="10.5" font-weight="700" fill="#991B1B">unsupported</text>
+    <text x="300" y="449" text-anchor="middle" class="sans" font-size="10" fill="#B91C1C">原文不符</text>
+
+    <rect x="356" y="418" width="94" height="38" rx="8" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1"/>
+    <text x="403" y="434" text-anchor="middle" class="mono" font-size="10.5" font-weight="700" fill="#475569">unchecked</text>
+    <text x="403" y="449" text-anchor="middle" class="sans" font-size="10" fill="#64748B">推断 / 未标注</text>
+
+    <rect x="44" y="468" width="406" height="24" rx="6" fill="#F4FAF7"/>
+    <text x="56" y="484" class="sans" font-size="11" fill="#1B564A">✦ 自动区分 literature / material / speculation 依据，并可生成至多 3 条追问</text>
+
+    <!-- Arrow 04 -> 05 -->
+    <line x1="466" y1="426" x2="490" y2="426" stroke="#226B5D" stroke-width="2" marker-end="url(#wf-arrow)"/>
+
+    <!-- Step 05 -->
+    <g filter="url(#wf-shadow)">
+      <rect x="496" y="348" width="436" height="156" rx="14" fill="#FFFFFF" stroke="#D5E3DC" stroke-width="1.2"/>
+    </g>
+    <rect x="496" y="348" width="436" height="36" rx="14" fill="#EFF7F3"/>
+    <rect x="496" y="370" width="436" height="14" fill="#EFF7F3"/>
+    <line x1="496" y1="384" x2="932" y2="384" stroke="#DCE9E3" stroke-width="1"/>
+    <rect x="508" y="356" width="28" height="20" rx="6" fill="#16433C"/>
+    <text x="522" y="370" text-anchor="middle" class="mono" font-size="11" font-weight="700" fill="#C2E881">05</text>
+    <text x="546" y="371" class="sans" font-size="13.5" font-weight="700" fill="#16433C">证据沉淀、沙箱计算与报告交付</text>
+
+    <!-- Subcard A -->
+    <rect x="512" y="396" width="198" height="94" rx="10" fill="#F7FBF9" stroke="#D3E6DD" stroke-width="1"/>
+    <text x="524" y="416" class="sans" font-size="12" font-weight="700" fill="#16433C">证据夹与 9 维对比矩阵</text>
+    <text x="524" y="435" class="sans" font-size="10.5" fill="#4B635C">• 按项目收藏记录/原文/实体</text>
+    <text x="524" y="452" class="sans" font-size="10.5" fill="#4B635C">• 显式统计未提取信息缺口</text>
+    <rect x="524" y="462" width="54" height="20" rx="5" fill="#16433C"/>
+    <text x="551" y="476" text-anchor="middle" class="mono" font-size="10" font-weight="600" fill="#ACFFDB">.md</text>
+    <rect x="584" y="462" width="60" height="20" rx="5" fill="#226B5D"/>
+    <text x="614" y="476" text-anchor="middle" class="mono" font-size="10" font-weight="600" fill="#FFFFFF">.docx</text>
+    <rect x="650" y="462" width="50" height="20" rx="5" fill="#C2E881"/>
+    <text x="675" y="476" text-anchor="middle" class="mono" font-size="10" font-weight="700" fill="#16433C">.csv</text>
+
+    <!-- Subcard B -->
+    <rect x="722" y="396" width="196" height="94" rx="10" fill="#F6F9FE" stroke="#CEE0F8" stroke-width="1"/>
+    <text x="734" y="416" class="sans" font-size="12" font-weight="700" fill="#1E3A8A">Task 模式沙箱分析</text>
+    <text x="734" y="435" class="sans" font-size="10.5" fill="#465D87">• 复制发酵表至 <tspan class="mono" font-size="10">inputs/</tspan></text>
+    <text x="734" y="452" class="sans" font-size="10.5" fill="#465D87">• 运行 Python / pandas 作图</text>
+    <rect x="734" y="462" width="172" height="20" rx="5" fill="#DBEAFE"/>
+    <text x="820" y="476" text-anchor="middle" class="mono" font-size="10" font-weight="600" fill="#1E40AF">outputs/ 自动交付文件</text>
+  </g>
+  <rect x="0.5" y="0.5" width="959" height="527" rx="20" stroke="#C5D8CF" stroke-width="1"/>
+</svg>

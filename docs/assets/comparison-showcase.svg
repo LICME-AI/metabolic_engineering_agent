@@ -1,0 +1,155 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="456" viewBox="0 0 960 456" fill="none" role="img" aria-labelledby="cmp-title cmp-desc">
+  <title id="cmp-title">三路检索对照与 9 维证据对比矩阵示意</title>
+  <desc id="cmp-desc">左侧展示不查知识库、只用文本检索、文本加图谱三路并排评测；右侧展示证据夹 9 维对比矩阵与显式信息缺口统计。</desc>
+  <defs>
+    <pattern id="cmp-dots" width="18" height="18" patternUnits="userSpaceOnUse">
+      <circle cx="9" cy="9" r="1" fill="#7D968E" opacity="0.20"/>
+    </pattern>
+    <clipPath id="cmp-frame">
+      <rect x="0.5" y="0.5" width="959" height="455" rx="20"/>
+    </clipPath>
+    <filter id="cmp-shadow" x="-4%" y="-5%" width="108%" height="114%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#16433C" flood-opacity="0.07"/>
+    </filter>
+    <style>
+      .sans { font-family: -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans SC', 'Segoe UI', sans-serif; }
+      .mono { font-family: 'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace; }
+    </style>
+  </defs>
+
+  <g clip-path="url(#cmp-frame)">
+    <!-- Canvas -->
+    <rect width="960" height="456" fill="#F6F6F2"/>
+    <rect width="960" height="456" fill="url(#cmp-dots)"/>
+
+    <!-- Title Bar -->
+    <text x="30" y="34" class="sans" font-size="16" font-weight="700" fill="#16433C">科研评测与决策双视图：三路检索对照 × 9 维证据对比矩阵</text>
+    <text x="30" y="54" class="sans" font-size="11.5" fill="#526962">界面示意 · 以下为模拟数据，用于说明检索对照和证据矩阵的读法</text>
+
+    <!-- ==================== LEFT WINDOW: 3-ARM BENCHMARK ==================== -->
+    <g filter="url(#cmp-shadow)">
+      <rect x="28" y="72" width="444" height="358" rx="16" fill="#FFFFFF" stroke="#D3DDD8" stroke-width="1.2"/>
+    </g>
+    <!-- Window Chrome -->
+    <rect x="28" y="72" width="444" height="40" rx="16" fill="#16433C"/>
+    <rect x="28" y="96" width="444" height="16" fill="#16433C"/>
+    <circle cx="48" cy="92" r="5" fill="#C2E881"/>
+    <text x="62" y="96" class="sans" font-size="13" font-weight="700" fill="#FFFFFF">检索对照 · 3-Arm A/B/C 评测</text>
+    <rect x="358" y="81" width="100" height="22" rx="6" fill="#235C52"/>
+    <text x="408" y="96" text-anchor="middle" class="mono" font-size="10" font-weight="600" fill="#ACFFDB">/api/compare</text>
+
+    <!-- Shared Question Pill -->
+    <rect x="44" y="124" width="412" height="32" rx="8" fill="#F4F8F6" stroke="#DCE7E2" stroke-width="1"/>
+    <text x="56" y="144" class="sans" font-size="11.5" font-weight="600" fill="#1E352F">同一问题的三路对照：宿主改造策略、滴度比较与对照依据</text>
+
+    <!-- Arm 1: none -->
+    <rect x="44" y="168" width="412" height="64" rx="10" fill="#FAFAFA" stroke="#E2E6E4" stroke-width="1"/>
+    <rect x="56" y="179" width="84" height="20" rx="5" fill="#E5E7EB"/>
+    <text x="98" y="193" text-anchor="middle" class="sans" font-size="10.5" font-weight="700" fill="#374151">不查知识库</text>
+    <text x="150" y="193" class="mono" font-size="10.5" fill="#6B7280">kb_mode = none</text>
+    <rect x="378" y="179" width="66" height="20" rx="5" fill="#F3F4F6"/>
+    <text x="411" y="193" text-anchor="middle" class="sans" font-size="10" fill="#6B7280">引用 0 条</text>
+    <rect x="56" y="208" width="108" height="8" rx="4" fill="#CBD5E1"/>
+    <text x="174" y="216" class="sans" font-size="10.5" fill="#64748B">仅依赖模型先验 · 无可核对原文出处</text>
+
+    <!-- Arm 2: text -->
+    <rect x="44" y="242" width="412" height="64" rx="10" fill="#F6FBF9" stroke="#CBE3D9" stroke-width="1"/>
+    <rect x="56" y="253" width="96" height="20" rx="5" fill="#D4EFE4"/>
+    <text x="104" y="267" text-anchor="middle" class="sans" font-size="10.5" font-weight="700" fill="#16433C">只用文本检索</text>
+    <text x="162" y="267" class="mono" font-size="10.5" fill="#226B5D">kb_mode = text</text>
+    <rect x="356" y="253" width="88" height="20" rx="5" fill="#FFF3C4"/>
+    <text x="400" y="267" text-anchor="middle" class="mono" font-size="10" font-weight="700" fill="#8A6100">[E1]–[E5] 原文</text>
+    <rect x="56" y="282" width="212" height="8" rx="4" fill="#52B097"/>
+    <text x="278" y="290" class="sans" font-size="10.5" fill="#3B5B53">查看原文片段与核验结果</text>
+
+    <!-- Arm 3: hybrid -->
+    <rect x="44" y="316" width="412" height="72" rx="10" fill="#EDF8F3" stroke="#226B5D" stroke-width="1.6"/>
+    <rect x="56" y="327" width="84" height="20" rx="5" fill="#16433C"/>
+    <text x="98" y="341" text-anchor="middle" class="sans" font-size="10.5" font-weight="700" fill="#ACFFDB">文本加图谱</text>
+    <text x="150" y="341" class="mono" font-size="10.5" font-weight="600" fill="#16433C">kb_mode = hybrid</text>
+    <rect x="314" y="327" width="130" height="20" rx="5" fill="#FFC940"/>
+    <text x="379" y="341" text-anchor="middle" class="sans" font-size="10" font-weight="700" fill="#171819">图谱实体 + 完整记录</text>
+    <rect x="56" y="357" width="320" height="8" rx="4" fill="#16433C"/>
+    <rect x="306" y="357" width="70" height="8" rx="4" fill="#C2E881"/>
+    <text x="56" y="379" class="sans" font-size="10.5" font-weight="600" fill="#16433C">联合实体消歧、结构化字段与原文坐标定位 · 支持一键采纳继续追问</text>
+
+    <!-- Footer Metrics -->
+    <text x="46" y="413" class="sans" font-size="10" fill="#5B7069">汇总指标：平均引用数 · 核验支持率 · 耗时与 Token · 支持 30 题批量评测 &amp; CSV 导出</text>
+
+    <!-- ==================== RIGHT WINDOW: 9-DIM EVIDENCE MATRIX ==================== -->
+    <g filter="url(#cmp-shadow)">
+      <rect x="488" y="72" width="444" height="358" rx="16" fill="#FFFFFF" stroke="#D3DDD8" stroke-width="1.2"/>
+    </g>
+    <!-- Window Chrome -->
+    <rect x="488" y="72" width="444" height="40" rx="16" fill="#191A1B"/>
+    <rect x="488" y="96" width="444" height="16" fill="#191A1B"/>
+    <circle cx="508" cy="92" r="5" fill="#FFC940"/>
+    <text x="522" y="96" class="sans" font-size="13" font-weight="700" fill="#FFFFFF">证据夹 · 9 维结构化对比矩阵</text>
+    <rect x="812" y="81" width="48" height="22" rx="6" fill="#2F3233"/>
+    <text x="836" y="96" text-anchor="middle" class="mono" font-size="10" font-weight="600" fill="#C2E881">.md</text>
+    <rect x="866" y="81" width="52" height="22" rx="6" fill="#226B5D"/>
+    <text x="892" y="96" text-anchor="middle" class="mono" font-size="10" font-weight="600" fill="#FFFFFF">.docx</text>
+
+    <!-- 9 Dimension Tags Strip -->
+    <text x="502" y="132" class="sans" font-size="10" font-weight="700" fill="#16433C">9 维字段：</text>
+    <text x="554" y="132" class="sans" font-size="9.8" fill="#4D655E">宿主 · 菌株 · 产物 · 基因改造 · 改造类型 · 培养条件 · 指标 · 数值 · 对照</text>
+
+    <!-- Matrix Table -->
+    <rect x="502" y="144" width="416" height="166" rx="10" fill="#FFFFFF" stroke="#D9E4DF" stroke-width="1"/>
+    <!-- Table Header -->
+    <rect x="502" y="144" width="416" height="30" rx="10" fill="#EEF6F2"/>
+    <rect x="502" y="162" width="416" height="12" fill="#EEF6F2"/>
+    <line x1="502" y1="174" x2="918" y2="174" stroke="#D9E4DF" stroke-width="1"/>
+    <text x="514" y="163" class="sans" font-size="10.5" font-weight="700" fill="#16433C">来源论文</text>
+    <text x="582" y="163" class="sans" font-size="10.5" font-weight="700" fill="#16433C">宿主 / 产物</text>
+    <text x="706" y="163" class="sans" font-size="10.5" font-weight="700" fill="#16433C">基因改造</text>
+    <text x="794" y="163" class="sans" font-size="10.5" font-weight="700" fill="#16433C">测量数值</text>
+    <text x="866" y="163" class="sans" font-size="10.5" font-weight="700" fill="#16433C">对照</text>
+
+    <!-- Row 1 -->
+    <text x="514" y="201" class="mono" font-size="10.5" font-weight="600" fill="#16433C">示例 A</text>
+    <text x="582" y="196" class="sans" font-size="10.5" font-weight="600" fill="#1B2E29">S. cerevisiae</text>
+    <text x="582" y="210" class="sans" font-size="9.5" fill="#5D746D">对香豆酸 (p-CA)</text>
+    <text x="706" y="201" class="mono" font-size="10" fill="#22453C">ARO4*, TAL</text>
+    <rect x="790" y="187" width="66" height="20" rx="5" fill="#DCFCE7"/>
+    <text x="823" y="201" text-anchor="middle" class="mono" font-size="10" font-weight="700" fill="#166534">12.5 g/L</text>
+    <text x="866" y="201" class="sans" font-size="10" fill="#37514A">亲本株</text>
+    <line x1="502" y1="220" x2="918" y2="220" stroke="#E9F0EC" stroke-width="1"/>
+
+    <!-- Row 2 -->
+    <text x="514" y="247" class="mono" font-size="10.5" font-weight="600" fill="#16433C">示例 B</text>
+    <text x="582" y="242" class="sans" font-size="10.5" font-weight="600" fill="#1B2E29">E. coli</text>
+    <text x="582" y="256" class="sans" font-size="9.5" fill="#5D746D">番茄红素</text>
+    <text x="706" y="247" class="mono" font-size="10" fill="#22453C">dxs↑, idi↑</text>
+    <rect x="790" y="233" width="66" height="20" rx="5" fill="#DCFCE7"/>
+    <text x="823" y="247" text-anchor="middle" class="mono" font-size="10" font-weight="700" fill="#166534">1.44 g/L</text>
+    <rect x="863" y="233" width="46" height="20" rx="5" fill="#FEF3C7" stroke="#F5D26B" stroke-width="0.8"/>
+    <text x="886" y="247" text-anchor="middle" class="sans" font-size="9.5" font-weight="600" fill="#92400E">未提取</text>
+    <line x1="502" y1="266" x2="918" y2="266" stroke="#E9F0EC" stroke-width="1"/>
+
+    <!-- Row 3 -->
+    <text x="514" y="292" class="mono" font-size="10.5" font-weight="600" fill="#16433C">示例 C</text>
+    <text x="582" y="287" class="sans" font-size="10.5" font-weight="600" fill="#1B2E29">Schizochytrium</text>
+    <text x="582" y="301" class="sans" font-size="9.5" fill="#5D746D">油脂 / DHA</text>
+    <rect x="704" y="278" width="48" height="20" rx="5" fill="#FEF3C7" stroke="#F5D26B" stroke-width="0.8"/>
+    <text x="728" y="292" text-anchor="middle" class="sans" font-size="9.5" font-weight="600" fill="#92400E">未提取</text>
+    <rect x="790" y="278" width="66" height="20" rx="5" fill="#DCFCE7"/>
+    <text x="823" y="292" text-anchor="middle" class="mono" font-size="10" font-weight="700" fill="#166534">6.2 mM</text>
+    <text x="866" y="292" class="sans" font-size="10" fill="#37514A">基础液</text>
+
+    <!-- Gap Diagnostics Box -->
+    <rect x="502" y="322" width="416" height="58" rx="10" fill="#FFFDF5" stroke="#EFE1B2" stroke-width="1"/>
+    <text x="514" y="341" class="sans" font-size="11" font-weight="700" fill="#8A6100">信息缺口自动诊断（示例）</text>
+    <rect x="514" y="350" width="122" height="20" rx="5" fill="#FEF3C7"/>
+    <text x="575" y="364" text-anchor="middle" class="sans" font-size="10" font-weight="600" fill="#92400E">基因改造 · 缺 33%</text>
+    <rect x="646" y="350" width="122" height="20" rx="5" fill="#FEF3C7"/>
+    <text x="707" y="364" text-anchor="middle" class="sans" font-size="10" font-weight="600" fill="#92400E">对照基线 · 缺 33%</text>
+    <rect x="778" y="350" width="128" height="20" rx="5" fill="#E8F5EF"/>
+    <text x="842" y="364" text-anchor="middle" class="sans" font-size="10" font-weight="600" fill="#166534">测量指标 · 完整 100%</text>
+
+    <!-- Caveat Footer -->
+    <text x="504" y="405" class="sans" font-size="10.5" fill="#5B7069">严谨边界：空字段明确标示“未提取”而非 0；指标与对照不一致时不强行排序，</text>
+    <text x="504" y="420" class="sans" font-size="10.5" fill="#5B7069">收藏记录持久化保存当时版本快照，支持知识服务离线回放。</text>
+  </g>
+  <rect x="0.5" y="0.5" width="959" height="455" rx="20" stroke="#C5D3CC" stroke-width="1"/>
+</svg>
